@@ -1,0 +1,7 @@
+services:
+  taxi-hadoop:
+    build: .
+    init: true
+    volumes:
+      - ./results:/results
+      - ./data:/input:ro

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Время в пути — такси Нью-Йорка</title>
+  <style>/* CSS */</style>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <span class="checker" aria-hidden="true"></span>
+      <span>Жёлтые такси Нью-Йорка</span>
+      <span class="period">Январь 2024</span>
+    </header>
+    <section class="intro">
+      <h1>Сколько времени<br>заложить на поездку?</h1>
+      <p>Сравните поездки по одному маршруту в разные часы. Время отсчитывается от посадки до высадки.</p>
+    </section>
+    <form class="filters" aria-label="Параметры поездки">
+      <label for="origin">Откуда<select id="origin"></select></label>
+      <label for="destination">Куда<select id="destination"></select></label>
+      <label for="day">Тип дня<select id="day"><option value="weekday">Будни</option><option value="weekend">Выходные</option></select></label>
+      <label for="hour">Час посадки<select id="hour"></select></label>
+    </form>
+    <p id="status" class="status" role="status"></p>
+    <section class="metrics" id="metrics" aria-label="Показатели выбранного часа" aria-live="polite">
+      <div><span>Типичная поездка · P50</span><strong id="p50"></strong></div>
+      <div><span>Ориентир с запасом · P90</span><strong id="p90"></strong></div>
+      <div><span>Разница с дневной медианой</span><strong id="delta"></strong></div>
+      <div><span>Поездок в выборке</span><strong id="count"></strong></div>
+    </section>
+    <section class="analysis" aria-labelledby="chart-title">
+      <div class="chart-header">
+        <div><h2 id="chart-title">Длительность по часам</h2><p id="route"></p></div>
+        <div class="legend"><span><i class="median"></i>P50</span><span><i class="upper"></i>P90</span><span><i class="reference"></i>Дневная медиана</span></div>
+      </div>
+      <p class="caption mobile-hint">Прокрутите график вправо, чтобы увидеть остальные часы.</p>
+      <div id="chart" class="chart-scroll"></div>
+      <p class="caption" id="baseline"></p>
+      <details>
+        <summary>Таблица по часам</summary>
+        <table>
+          <thead><tr><th>Час</th><th>Поездок</th><th>P50, мин</th><th>P90, мин</th><th>Разница, мин</th></tr></thead>
+          <tbody id="table"></tbody>
+        </table>
+      </details>
+    </section>
+    <footer>
+      <p id="coverage"></p>
+      <p>P50 — медиана. P90 — время, в которое уложилось около 90% поездок в выбранной группе. Дневная медиана берётся для того же маршрута по будням с 10:00 до 15:59. Разница описывает исторические поездки и может зависеть от маршрута внутри зоны, дня и дорожной обстановки.</p>
+      <a href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page">Источник данных NYC Taxi &amp; Limousine Commission</a>
+    </footer>
+  </main>
+  <script type="application/json" id="dataset">/* DATA */</script>
+  <script>/* APP */</script>
+</body>
+</html>
